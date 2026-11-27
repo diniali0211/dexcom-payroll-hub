@@ -163,7 +163,7 @@ st.markdown('<div class="app-hero"><h1>📊 Dexcom Payroll Hub</h1>'
 # =========================
 def show_invoice(totals, department, key):
     insurance_qty = st.number_input("Insurance Quantity", min_value=0, step=1,
-                                    value=int(totals["active_headcount"]), key=f"{key}_insqty")
+                                    value=int(totals["active_headcount"]), key=f"{key}_insqty_{department}")
     invoice_df, subtotal, sst, total = build_invoice(totals, mgmt_rate, sst_rate, insurance_fee, insurance_qty)
 
     st.markdown(f"**{invoice_month}** — Payroll Invoice · {department}")
