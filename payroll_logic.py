@@ -140,7 +140,7 @@ def build_summary(df, dept_col, selected_dept):
         + numcol(df_dept, "BSC")
     )
 
-    summary["Backpay Shift Allowance"] = numcol(df_dept, "BMS")
+    summary["Backpay Shift Allowance"] = numcol(df_dept, "BSA") + numcol(df_dept, "BMS")
 
     summary["Backpay OT"] = (
         numcol(df_dept, "BOT")
