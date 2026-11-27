@@ -108,7 +108,11 @@ def read_active_totals(uploaded):
     hrdf = round2(numcol("HRDF").sum())
     medical = round2(numcol("Medical Fee").sum())
 
-    active_headcount = len(df)
+    # Insurance HC: active employees only — anyone with a Resign Date is excluded
+    if "Resign Date" in df.columns:
+        active_headcount = int(pd.to_datetime(df["Resign Date"], errors="coerce").isna().sum())
+    else:
+        active_headcount = len(df)
     return dict(wages=wages, ot_sum=ot_sum, emp_stat=emp_stat, hrdf=hrdf,
                 medical=medical, active_headcount=active_headcount)
 
